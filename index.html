@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundvis Video Production Script</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root{
+      --ink:#1a2b4a;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --brand:#ff6b35;
+      --brand2:#ff8555;
+
+      --bg:linear-gradient(135deg,#f5f7fa 0%,#e8ecef 100%);
+      --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:0 4px 12px rgba(0,0,0,.08);
+      --shadow-lg:0 6px 20px rgba(0,0,0,.12);
+    }
+
+    body{
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container{ max-width: 1400px; margin: 0 auto; padding: 20px; }
+
+    header{
+      background: var(--card);
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--brand);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo-img{ height: 34px; width: auto; }
+
+    header h1{
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--ink);
+    }
+
+    .scene-nav{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .scene-btn{
+      padding: 15px 20px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all .25s ease;
+      color: var(--ink);
+    }
+
+    .scene-btn:hover{
+      border-color: var(--brand);
+      color: var(--brand);
+      transform: translateY(-2px);
+    }
+
+    .scene-btn.active{
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .content{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .scene-content, .visual-showcase{
+      background: var(--card);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .scene-content.active, .visual-showcase.active{
+      display: block;
+      animation: fadeIn .35s ease;
+    }
+
+    @keyframes fadeIn{
+      from{ opacity: 0; transform: translateY(10px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+
+    .scene-content h2{
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+
+    .visual-showcase h3{
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+
+    .section{ margin-bottom: 25px; }
+
+    .section-title{
+      font-weight: 700;
+      color: var(--brand);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .dialogue{
+      background: #f9fafb;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border-left: 3px solid var(--ink);
+      font-style: italic;
+      color: #374151;
+      line-height: 1.8;
+    }
+
+    .visual-example{
+      background: #f5f7fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border: 2px dashed #d1d5db;
+    }
+
+    .visual-example p{
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .visual-demo{
+      background: #f5f7fa;
+      padding: 40px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--line);
+      overflow: hidden;
+    }
+
+    /* =========================================================
+       SCENE 1 VISUALS
+    ========================================================= */
+    .spreadsheet-container{ position: relative; width: 280px; height: 220px; }
+
+    .spreadsheet{
+      position: absolute;
+      width: 220px;
+      height: 150px;
+      background: #fff;
+      border: 2px solid #d1d5db;
+      border-radius: 6px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .spreadsheet:nth-child(1){
+      animation: sheetDrop1 .6s cubic-bezier(.34,1.56,.64,1) forwards,
+                 sheetFloat 3s ease-in-out .6s infinite;
+    }
+    .spreadsheet:nth-child(2){
+      animation: sheetDrop2 .6s cubic-bezier(.34,1.56,.64,1) .12s forwards,
+                 sheetFloat 3s ease-in-out .72s infinite;
+    }
+    .spreadsheet:nth-child(3){
+      animation: sheetDrop3 .6s cubic-bezier(.34,1.56,.64,1) .24s forwards,
+                 sheetFloat 3s ease-in-out .84s infinite;
+    }
+
+    @keyframes sheetDrop1{
+      from{ opacity:0; transform: translateY(-60px) rotateX(90deg); }
+      to{ opacity:1; transform: translateY(0) rotateX(0deg); z-index:3; }
+    }
+    @keyframes sheetDrop2{
+      from{ opacity:0; transform: translateY(-60px) rotateX(90deg); }
+      to{ opacity:1; transform: translateY(30px) rotateX(0deg); z-index:2; }
+    }
+    @keyframes sheetDrop3{
+      from{ opacity:0; transform: translateY(-60px) rotateX(90deg); }
+      to{ opacity:1; transform: translateY(60px) rotateX(0deg); z-index:1; }
+    }
+    @keyframes sheetFloat{
+      0%,100%{ transform: translateY(var(--offset,0)) rotateZ(0deg); }
+      50%{ transform: translateY(calc(var(--offset,0) + 8px)) rotateZ(1deg); }
+    }
+    .spreadsheet:nth-child(1){ --offset: 0; }
+    .spreadsheet:nth-child(2){ --offset: 30px; }
+    .spreadsheet:nth-child(3){ --offset: 60px; }
+
+    .sheet-title{ font-size: .8rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+    .sheet-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .sheet-cell{ height: 12px; background: linear-gradient(135deg, var(--brand), var(--brand2)); border-radius: 2px; opacity: .7; }
+
+    .email-container{ position: relative; width: 300px; height: 200px; }
+    .email{
+      position: absolute;
+      width: 260px;
+      height: 110px;
+      background: #fff;
+      border: 2px solid #d1d5db;
+      border-radius: 6px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .email:nth-child(1){
+      animation: emailSlide1 .5s cubic-bezier(.34,1.56,.64,1) forwards,
+                 emailFloat 3s ease-in-out .5s infinite;
+    }
+    .email:nth-child(2){
+      animation: emailSlide2 .5s cubic-bezier(.34,1.56,.64,1) .1s forwards,
+                 emailFloat 3s ease-in-out .6s infinite;
+    }
+    .email:nth-child(3){
+      animation: emailSlide3 .5s cubic-bezier(.34,1.56,.64,1) .2s forwards,
+                 emailFloat 3s ease-in-out .7s infinite;
+    }
+
+    @keyframes emailSlide1{ from{opacity:0; transform: translateX(80px) scale(.85);} to{opacity:1; transform: translateX(0) scale(1); z-index:3;} }
+    @keyframes emailSlide2{ from{opacity:0; transform: translateX(80px) scale(.85);} to{opacity:1; transform: translateX(0) scale(1); z-index:2;} }
+    @keyframes emailSlide3{ from{opacity:0; transform: translateX(80px) scale(.85);} to{opacity:1; transform: translateX(0) scale(1); z-index:1;} }
+
+    @keyframes emailFloat{
+      0%,100%{ transform: translateY(0) rotateZ(0deg); }
+      50%{ transform: translateY(-6px) rotateZ(-.5deg); }
+    }
+
+    .email-header{ display:flex; align-items:center; gap:10px; margin-bottom: 8px; }
+    .email-icon{ width: 20px; height: 20px; background: linear-gradient(135deg, var(--brand), var(--brand2)); border-radius: 3px; flex-shrink:0; }
+    .email-subject{ font-size: .8rem; font-weight: 600; color: var(--ink); }
+    .email-preview{ font-size: .75rem; color: var(--muted); line-height: 1.4; }
+
+    .badges-container{ display:flex; flex-wrap:wrap; gap: 12px; justify-content:center; align-items:center; }
+    .badge{
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 28px;
+      font-weight: 800;
+      font-size: .95rem;
+      opacity: 0;
+      box-shadow: 0 6px 20px rgba(255,107,53,.25);
+      border: 2px solid rgba(255,255,255,.3);
+      letter-spacing: .3px;
+      animation: badgePopIn .5s cubic-bezier(.34,1.56,.64,1) forwards,
+                 badgeFloat 2.5s ease-in-out infinite;
+    }
+    .badge:nth-child(1){ animation-delay: 0s, .5s; }
+    .badge:nth-child(2){ animation-delay: .15s, .65s; }
+    .badge:nth-child(3){ animation-delay: .3s, .8s; }
+    .badge:nth-child(4){ animation-delay: .45s, .95s; }
+    @keyframes badgePopIn{ from{opacity:0; transform: scale(0) rotate(-180deg);} to{opacity:1; transform: scale(1) rotate(0deg);} }
+    @keyframes badgeFloat{ 0%,100%{ transform: translateY(0) scale(1); } 50%{ transform: translateY(-5px) scale(1.03); } }
+
+    /* =========================================================
+       SCENE 2 VISUAL (GAP)
+    ========================================================= */
+    .gap-container{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      width:100%;
+      height:280px;
+      position:relative;
+    }
+    .gap-side{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      align-items:center;
+    }
+    .gap-block{
+      width:70px;
+      height:70px;
+      background:#fff;
+      border:2px solid #d1d5db;
+      border-radius:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2rem;
+    }
+
+    .gap-side:first-child .gap-block:nth-child(1){ animation: gapPulseLeft 2s ease-in-out infinite 0s; }
+    .gap-side:first-child .gap-block:nth-child(2){ animation: gapPulseLeft 2s ease-in-out infinite .4s; }
+    .gap-side:first-child .gap-block:nth-child(3){ animation: gapPulseLeft 2s ease-in-out infinite .8s; }
+
+    .gap-side:last-child .gap-block{
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .gap-side:last-child .gap-block:nth-child(1){ animation: gapPulseRight 2s ease-in-out infinite 0s; }
+    .gap-side:last-child .gap-block:nth-child(2){ animation: gapPulseRight 2s ease-in-out infinite .4s; }
+    .gap-side:last-child .gap-block:nth-child(3){ animation: gapPulseRight 2s ease-in-out infinite .8s; }
+
+    @keyframes gapPulseLeft{
+      0%,100%{ transform: translateX(0) scale(1); }
+      50%{ transform: translateX(-30px) scale(1.05); }
+    }
+    @keyframes gapPulseRight{
+      0%,100%{ transform: translateX(0) scale(1); }
+      50%{ transform: translateX(30px) scale(1.05); }
+    }
+
+    .gap-center{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform: translate(-50%,-50%);
+      text-align:center;
+      z-index:10;
+    }
+    .gap-center-line{
+      width:2px;
+      height:200px;
+      background: linear-gradient(180deg, transparent, var(--brand), transparent);
+      animation: gapLineBreath 2s ease-in-out infinite;
+    }
+    @keyframes gapLineBreath{ 0%,100%{opacity:.6;} 50%{opacity:1;} }
+
+    .gap-label{
+      color: var(--brand);
+      font-weight: 900;
+      font-size: .85rem;
+      margin-top: 10px;
+      animation: gapLabelPulse 2s ease-in-out infinite;
+      letter-spacing: .6px;
+    }
+    @keyframes gapLabelPulse{ 0%,100%{opacity:.7;} 50%{opacity:1;} }
+
+    /* =========================================================
+       SCENE 3 VISUAL (MERGE INTO LOGO)
+    ========================================================= */
+    .scene3-demo{
+      background: radial-gradient(1200px 500px at 50% 40%, rgba(255,107,53,.12), transparent 60%),
+                  linear-gradient(135deg, #f5f7fa, #eef2f6);
+      border: 1px solid #e7ebf0;
+    }
+
+    .scene3-stage{
+      position: relative;
+      width: min(880px, 100%);
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,.7);
+      box-shadow: 0 18px 50px rgba(16,24,40,.10);
+      border: 1px solid rgba(231,235,240,.9);
+    }
+
+    .merge-item{
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(229,231,235,.9);
+      box-shadow: 0 12px 30px rgba(16,24,40,.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      opacity: 0;
+      transform: scale(.98);
+    }
+
+    .merge-item:nth-child(1){ left: 40px; top: 60px; }
+    .merge-item:nth-child(2){ right: 40px; top: 60px; }
+    .merge-item:nth-child(3){ left: 40px; bottom: 60px; }
+    .merge-item:nth-child(4){ right: 40px; bottom: 60px; }
+
+    .scene3-merging .merge-item:nth-child(1){
+      animation: itemAppear .5s ease forwards .1s,
+                 mergeToCenter .8s cubic-bezier(.2,.9,.2,1) forwards 1.0s;
+    }
+    .scene3-merging .merge-item:nth-child(2){
+      animation: itemAppear .5s ease forwards .15s,
+                 mergeToCenter .8s cubic-bezier(.2,.9,.2,1) forwards 1.05s;
+    }
+    .scene3-merging .merge-item:nth-child(3){
+      animation: itemAppear .5s ease forwards .2s,
+                 mergeToCenter .8s cubic-bezier(.2,.9,.2,1) forwards 1.1s;
+    }
+    .scene3-merging .merge-item:nth-child(4){
+      animation: itemAppear .5s ease forwards .25s,
+                 mergeToCenter .8s cubic-bezier(.2,.9,.2,1) forwards 1.15s;
+    }
+
+    @keyframes itemAppear{
+      to{ opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes mergeToCenter{
+      to{
+        opacity: 0;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(.15);
+      }
+    }
+
+    .scene3-center{
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%) scale(.92);
+      text-align: center;
+      opacity: 0;
+      z-index: 5;
+      animation: s3LogoIn .5s ease forwards .9s, s3LogoPulse 1.2s ease-in-out infinite 1.4s;
+    }
+
+    .scene3-glow{
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255,107,53,.25), transparent 60%);
+      filter: blur(6px);
+      z-index: -1;
+      animation: glowPulse 2.4s ease-in-out infinite .9s;
+    }
+
+    @keyframes glowPulse{
+      0%,100%{ transform: translate(-50%,-50%) scale(1); opacity: .8; }
+      50%{ transform: translate(-50%,-50%) scale(1.06); opacity: 1; }
+    }
+
+    .scene3-logo{
+      height: 64px;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @keyframes s3LogoIn{
+      to{ opacity: 1; transform: translate(-50%,-50%) scale(1); }
+    }
+    @keyframes s3LogoPulse{
+      0%,100%{ transform: translate(-50%,-50%) scale(1); }
+      50%{ transform: translate(-50%,-50%) scale(1.03); }
+    }
+
+    /* =========================================================
+       SCENE 4 TABLE
+    ========================================================= */
+    .dashboard-table{
+      width: 100%;
+      background: #fff;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dashboard-table thead{
+      background: #f9fafb;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .dashboard-table th{
+      padding: 16px;
+      text-align: left;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: .9rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .dashboard-table tbody tr{
+      border-bottom: 1px solid var(--line);
+      animation: rowSlideIn .6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .dashboard-table tbody tr:nth-child(1){ animation-delay: 0s; }
+    .dashboard-table tbody tr:nth-child(2){ animation-delay: .1s; }
+    .dashboard-table tbody tr:nth-child(3){ animation-delay: .2s; }
+    .dashboard-table tbody tr:nth-child(4){ animation-delay: .3s; }
+
+    @keyframes rowSlideIn{
+      from{ opacity: 0; transform: translateX(-20px); }
+      to{ opacity: 1; transform: translateX(0); }
+    }
+
+    .dashboard-table td{ padding: 16px; color: #374151; font-size: .9rem; }
+
+    .risk-badge{
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: .8rem;
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .risk-high{ background: #fee2e2; color: #991b1b; }
+    .risk-medium{ background: #fef3c7; color: #92400e; }
+    .risk-low{ background: #dcfce7; color: #166534; }
+
+    /* =========================================================
+       SCENE 5 DASHBOARD (LIGHT BACKGROUND WITH REAL DASHBOARD)
+    ========================================================= */
+    .scene5-demo{
+      background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+      border: 1px solid #e7ebf0;
+    }
+
+    .dash-frame{
+      position: relative;
+      width: min(900px, 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,.12);
+      border: 1px solid rgba(229,231,235,.8);
+      background: #fff;
+    }
+
+    .dash-img{
+      width: 100%;
+      height: auto;
+      display: block;
+      animation: dashFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes dashFloat{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-8px); }
+    }
+
+    .dash-sheen{
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.2) 50%, transparent 65%);
+      transform: translateX(-30%);
+      animation: dashSheen 3.8s ease-in-out infinite 1.0s;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+
+    @keyframes dashSheen{
+      0%{ transform: translateX(-35%); opacity: 0; }
+      25%{ opacity: .3; }
+      55%{ opacity: .2; }
+      100%{ transform: translateX(35%); opacity: 0; }
+    }
+
+    /* =========================================================
+       SCENE 6 CTA (WITH MOVEMENT)
+    ========================================================= */
+    .cta-container{
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cta-logo{
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: ctaLogoScale .8s cubic-bezier(.34,1.56,.64,1) forwards,
+                 ctaLogoFloat 3s ease-in-out .8s infinite;
+      opacity: 0;
+    }
+
+    .cta-logo img{ height: 72px; width: auto; }
+
+    @keyframes ctaLogoScale{
+      from{ opacity: 0; transform: scale(0) rotate(-360deg); }
+      to{ opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes ctaLogoFloat{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-12px); }
+    }
+
+    .cta-text{
+      animation: textFadeIn .6s ease-out .4s forwards;
+      opacity: 0;
+    }
+
+    @keyframes textFadeIn{
+      from{ opacity: 0; transform: translateY(10px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+
+    .cta-button{
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255,107,53,.3);
+      transition: transform .2s ease, box-shadow .2s ease;
+      margin-bottom: 12px;
+      animation: buttonPulse 2s ease-in-out infinite .8s;
+    }
+
+    .cta-button:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,107,53,.4);
+    }
+
+    @keyframes buttonPulse{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.02); }
+    }
+
+    .cta-url{
+      color: var(--brand);
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: .3px;
+      animation: urlGlow 2s ease-in-out infinite 1.2s;
+    }
+
+    @keyframes urlGlow{
+      0%,100%{ opacity: .8; }
+      50%{ opacity: 1; }
+    }
+
+    @media (max-width: 1024px){
+      .content{ grid-template-columns: 1fr; }
+      .scene3-stage{ height: 340px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663307022597/TZSepZEMcUXjMCDr.png" alt="Fundvis" class="logo-img">
+      <h1>Video Production Script</h1>
+    </header>
+
+    <div class="scene-nav">
+      <button class="scene-btn active" onclick="switchScene(1, this)">Scene 1: Hook</button>
+      <button class="scene-btn" onclick="switchScene(2, this)">Scene 2: The Gap</button>
+      <button class="scene-btn" onclick="switchScene(3, this)">Scene 3: The Shift</button>
+      <button class="scene-btn" onclick="switchScene(4, this)">Scene 4: Show, Don't Tell</button>
+      <button class="scene-btn" onclick="switchScene(5, this)">Scene 5: The Outcome</button>
+      <button class="scene-btn" onclick="switchScene(6, this)">Scene 6: Strong Close</button>
+    </div>
+
+    <div class="content">
+      <!-- ===================== SCENE 1 ===================== -->
+      <div id="scene-1" class="scene-content active">
+        <h2>Scene 1: Hook</h2>
+
+        <div class="section">
+          <div class="section-title">Visual direction:</div>
+          <p>Alessandro (compliance officer) in a darker corner of an office. No music for the first 2 seconds — just keyboard tapping, notification pings, and stress.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Alex (muttering, exhausted):</div>
+          <div class="dialogue">
+            Okay… "FINAL_v7_LAST"… please be the last one.<br>
+            (beat)<br>
+            Why is it never the last one?
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Overlay sequence (while Alex struggles):</div>
+          <div class="visual-example">
+            <p>
+              ✓ Spreadsheets multiplying<br>
+              ✓ Email notifications stacking<br>
+              ✓ Folders labelled: "Due Diligence" "KPI Review" "Incidents"<br>
+              ✓ Filenames flashing: "FINAL_v3.xlsx" "FINAL_v7_LAST.xlsx" "FINAL_v12_reallyFINAL.xlsx"<br>
+              ✓ Long email threads scrolling fast<br>
+              ✓ Calendar reminder pops: "Deadline: TODAY"
+            </p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Transition (the "light" moment):</div>
+          <p>The screen freezes for a split second and Leonhard steps into the brighter side of the office.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Leonhard (direct eye contact, calm, confident):</div>
+          <div class="dialogue">
+            If you work in fund governance or oversight, you know this feeling.<br>
+            Spreadsheets everywhere.<br>
+            Emails back and forth.<br>
+            Deadlines closing in.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Leonhard (continues):</div>
+          <div class="dialogue">And at the same time, regulatory expectations keep rising.</div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Regulatory text appearance (pressure-building):</div>
+          <div class="visual-example">
+            <p>
+              DORA<br>
+              Ongoing monitoring<br>
+              Third-party risk<br>
+              Full audit trails
+            </p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Back to Leonhard:</div>
+          <div class="dialogue">
+            The complexity isn't slowing down.<br>
+            But most systems haven't evolved.<br>
+            And honestly… some of them still feel like they were designed in the 90s.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 2 ===================== -->
+      <div id="scene-2" class="scene-content">
+        <h2>Scene 2: The Gap</h2>
+
+        <div class="section">
+          <div class="section-title">Leonhard:</div>
+          <div class="dialogue">
+            There's a gap.<br>
+            Between regulatory expectations and the tools most institutions rely on to meet them.<br>
+            That gap creates friction.<br>
+            And friction creates risk.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">The Gap Concept (visual simplified):</div>
+          <div class="visual-example">
+            <p>
+              Left side: tools/systems elements pulse and drift leftward.<br>
+              Right side: regulatory requirements pulse and drift rightward.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 3 ===================== -->
+      <div id="scene-3" class="scene-content">
+        <h2>Scene 3: The Shift</h2>
+
+        <div class="section">
+          <div class="section-title">Leonhard:</div>
+          <div class="dialogue">
+            What if everything onboarding, monitoring, reporting lived in one intelligent system?<br>
+            That's why we built Fundvis.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Visual Direction:</div>
+          <div class="visual-example">
+            <p>Small UI boxes (spreadsheets, emails, dashboards, etc.) appear and merge and flow into the center where the Fundvis logo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 4 ===================== -->
+      <div id="scene-4" class="scene-content">
+        <h2>Scene 4: Show, Don't Tell</h2>
+
+        <div class="section">
+          <div class="section-title">Visual Direction:</div>
+          <div class="visual-example">
+            <p>
+              Show platform modules in motion:<br>
+              ✓ Onboarding workflow<br>
+              ✓ DDQ upload<br>
+              ✓ AI extracting data<br>
+              ✓ Risk scoring generated<br>
+              ✓ Dashboard updating in real time<br>
+              ✓ Report generation
+            </p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Voiceover:</div>
+          <div class="dialogue">
+            Fundvis centralises governance across the entire fund lifecycle.<br>
+            From onboarding and due diligence,<br>
+            to continuous monitoring and incident management,<br>
+            to regulator-ready reporting<br>
+            everything lives in one secure environment.<br>
+            Data is structured.<br>
+            Workflows are automated.<br>
+            Audit trails are created as you operate.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 5 ===================== -->
+      <div id="scene-5" class="scene-content">
+        <h2>Scene 5: The Outcome</h2>
+
+        <div class="section">
+          <div class="section-title">Dialogue:</div>
+          <div class="dialogue">
+            The result is real-time visibility across your oversight framework. Less manual coordination. Fewer blind spots. Greater confidence at team, board, and regulatory level.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Visual:</div>
+          <div class="visual-example">
+            <p>Light background with real Fundvis monitoring dashboard</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 6 ===================== -->
+      <div id="scene-6" class="scene-content">
+        <h2>Scene 6: Strong Close</h2>
+
+        <div class="section">
+          <div class="section-title">Visual Direction:</div>
+          <div class="visual-example">
+            <p>Back to centered Leonhard. Logo animates in with floating motion.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Dialogue:</div>
+          <div class="dialogue">
+            Oversight shouldn't be fragmented.<br>
+            It should be intelligent, structured, and proactive.<br>
+            That's what Fundvis delivers.<br>
+            If you'd like to see how it works, we'd be happy to show you.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">On-screen:</div>
+          <div class="visual-example">
+            <p>Fundvis logo / Book a Demo / fundvis.org</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== VISUAL SHOWCASES ===================== -->
+      <div id="visual-showcase-1" class="visual-showcase active">
+        <h3>Scene 1: Visual Elements in Motion</h3>
+
+        <h4 style="color: var(--ink); margin-top: 20px; margin-bottom: 20px; font-weight: 700;">Multiplying Spreadsheets</h4>
+        <div class="visual-demo">
+          <div class="spreadsheet-container">
+            <div class="spreadsheet">
+              <div class="sheet-title">FINAL_v3.xlsx</div>
+              <div class="sheet-grid">
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+              </div>
+            </div>
+            <div class="spreadsheet">
+              <div class="sheet-title">FINAL_v7_LAST.xlsx</div>
+              <div class="sheet-grid">
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+              </div>
+            </div>
+            <div class="spreadsheet">
+              <div class="sheet-title">FINAL_v12_reallyFINAL.xlsx</div>
+              <div class="sheet-grid">
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+                <div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div><div class="sheet-cell"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="color: var(--ink); margin-top: 30px; margin-bottom: 20px; font-weight: 700;">Email Notifications Stacking</h4>
+        <div class="visual-demo">
+          <div class="email-container">
+            <div class="email">
+              <div class="email-header">
+                <div class="email-icon"></div>
+                <div class="email-subject">Re: Fund Oversight</div>
+              </div>
+              <div class="email-preview">Please review the attached...</div>
+            </div>
+            <div class="email">
+              <div class="email-header">
+                <div class="email-icon"></div>
+                <div class="email-subject">FW: Urgent Update</div>
+              </div>
+              <div class="email-preview">Need your input ASAP...</div>
+            </div>
+            <div class="email">
+              <div class="email-header">
+                <div class="email-icon"></div>
+                <div class="email-subject">RE: RE: FW</div>
+              </div>
+              <div class="email-preview">Following up on previous...</div>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="color: var(--ink); margin-top: 30px; margin-bottom: 20px; font-weight: 700;">Regulatory Terms Badges</h4>
+        <div class="visual-demo">
+          <div class="badges-container">
+            <div class="badge">DORA</div>
+            <div class="badge">Ongoing monitoring</div>
+            <div class="badge">Third-party risk</div>
+            <div class="badge">Full audit trails</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="visual-showcase-2" class="visual-showcase">
+        <h3>Scene 2: The Gap Visualization</h3>
+        <div class="visual-demo">
+          <div class="gap-container">
+            <div class="gap-side">
+              <div class="gap-block">⚙️</div>
+              <div class="gap-block">💾</div>
+              <div class="gap-block">📊</div>
+            </div>
+
+            <div class="gap-center">
+              <div class="gap-center-line"></div>
+              <div class="gap-label">THE GAP</div>
+            </div>
+
+            <div class="gap-side">
+              <div class="gap-block">📜</div>
+              <div class="gap-block">✅</div>
+              <div class="gap-block">🛡️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="visual-showcase-3" class="visual-showcase">
+        <h3>Scene 3: Elements Merging Into Fundvis</h3>
+        <div class="visual-demo scene3-demo">
+          <div class="scene3-stage scene3-merging">
+            <div class="merge-item">📋</div>
+            <div class="merge-item">📊</div>
+            <div class="merge-item">🔍</div>
+            <div class="merge-item">✓</div>
+            <div class="scene3-center">
+              <div class="scene3-glow"></div>
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663307022597/TZSepZEMcUXjMCDr.png" alt="Fundvis" class="scene3-logo">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="visual-showcase-4" class="visual-showcase">
+        <h3>Scene 4: Monitoring Dashboard</h3>
+        <div class="visual-demo">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Risk Level</th>
+                <th>KPI Status</th>
+                <th>Incidents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Provider 1</td>
+                <td><span class="risk-badge risk-high">High</span></td>
+                <td>⚠️</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td>Provider 2</td>
+                <td><span class="risk-badge risk-low">Low</span></td>
+                <td>✓</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>Provider 3</td>
+                <td><span class="risk-badge risk-medium">Medium</span></td>
+                <td>⚠️</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>Provider 4</td>
+                <td><span class="risk-badge risk-low">Low</span></td>
+                <td>✓</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="visual-showcase-5" class="visual-showcase">
+        <h3>Scene 5: Real Fundvis Dashboard</h3>
+        <div class="visual-demo scene5-demo">
+          <div class="dash-frame">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663307022597/nOyXDrKELvCyjAui.webp" alt="Fundvis Dashboard" class="dash-img">
+            <div class="dash-sheen"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="visual-showcase-6" class="visual-showcase">
+        <h3>Scene 6: Call-to-Action with Movement</h3>
+        <div class="visual-demo">
+          <div class="cta-container">
+            <div class="cta-logo">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663307022597/TZSepZEMcUXjMCDr.png" alt="Fundvis">
+            </div>
+            <div class="cta-text">
+              <button class="cta-button">Book a Demo</button>
+              <div class="cta-url">fundvis.org</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function switchScene(sceneNum, btn) {
+      document.querySelectorAll(".scene-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".visual-showcase").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".scene-btn").forEach(b => b.classList.remove("active"));
+
+      document.getElementById("scene-" + sceneNum).classList.add("active");
+      document.getElementById("visual-showcase-" + sceneNum).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+  </script>
+</body>
+</html>
